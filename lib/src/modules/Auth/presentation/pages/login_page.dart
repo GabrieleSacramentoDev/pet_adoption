@@ -138,13 +138,13 @@ class _LoginPageState extends State<LoginPage> {
                           if (state is UserAuthenticationSuccess) {
                             final email = emailController.text;
 
-                            // Recuperar o nome associado ao email do SharedPreferences
                             SharedPreferences prefs =
                                 await SharedPreferences.getInstance();
                             final userName =
                                 prefs.getString('userName_$email') ??
                                     'Usuário não identificado';
                             Navigator.push(
+                              // ignore: use_build_context_synchronously
                               context,
                               MaterialPageRoute(
                                 builder: (context) => PetAdoptionHomePage(

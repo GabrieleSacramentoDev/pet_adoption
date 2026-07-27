@@ -15,9 +15,9 @@ class UserAuthenticationDatasourceImpl implements UserAuthenticationDatasource {
 
       return firebaseUser!;
     } on FirebaseAuthException catch (e) {
-      throw Exception('Erro ao fazer login: ${e.message}');
+      throw Exception('Erro ao efetuar login: ${e.message}');
     } catch (e) {
-      throw Exception('Erro ao acessar SharedPreferences: $e');
+      rethrow;
     }
   }
 

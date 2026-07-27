@@ -14,7 +14,6 @@ class UserAuthenticationCubit extends Cubit<UserAuthenticationState> {
 
   void signUp(UserAuthenticationEntity userAuthenticationEntity) async {
     emit(UserAuthenticationLoading());
-
     try {
       final result =
           await userAuthenticationUseCase.signup(userAuthenticationEntity);
